@@ -1,7 +1,6 @@
-package com.example.priv_starter.core
+package com.example.moments.core
 
 import android.content.pm.ApplicationInfo
-import com.example.priv_starter.data.ApiService
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import org.koin.android.ext.koin.androidContext
@@ -31,5 +30,4 @@ val networkModule = module {
             .addConverterFactory(GsonConverterFactory.create())
             .build()
     }
-    single { get<Retrofit>().create(ApiService::class.java) }
 }

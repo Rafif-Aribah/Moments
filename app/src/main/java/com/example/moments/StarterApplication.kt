@@ -1,0 +1,17 @@
+package com.example.moments
+
+import android.app.Application
+import com.example.moments.core.networkModule
+import com.example.moments.feature.home.homeModule
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.context.startKoin
+
+class StarterApplication : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        startKoin {
+            androidContext(this@StarterApplication)
+            modules(networkModule, homeModule)
+        }
+    }
+}

@@ -1,4 +1,4 @@
-package com.example.priv_starter
+package com.example.moments
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.WindowInsets
@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -17,21 +18,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavGraph.Companion.findStartDestination
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
-import com.example.priv_starter.core.Route
-import com.example.priv_starter.feature.detail.DetailScreen
+import com.example.moments.core.Route
 import com.example.priv_starter.feature.home.HomeScreen
 import com.example.priv_starter.feature.settings.ProfileScreen
+import com.example.moments.feature.wallet.presentation.WalletScreen
+import com.example.priv_starter.R
 
 private data class Tab(val route: Route, @StringRes val label: Int, val icon: ImageVector)
 
 private val tabs = listOf(
     Tab(Route.Home, R.string.nav_home, Icons.Default.Home),
+    Tab(Route.Wallet, R.string.nav_wallet , Icons.Outlined.AccountBalanceWallet),
     Tab(Route.Profile, R.string.nav_profile, Icons.Default.Settings),
 )
 
@@ -71,11 +72,8 @@ fun AppRoot() {
             composable(Route.Home.path) {
                 HomeScreen(onOpen = { nav.navigate(Route.Detail.create(it)) })
             }
+            composable(Route.Wallet.path) { WalletScreen() }
             composable(Route.Profile.path) { ProfileScreen() }
-            composable(
-                Route.Detail.path,
-                arguments = listOf(navArgument(Route.Detail.ARG_ID) { type = NavType.IntType }),
-            ) { DetailScreen(onBack = { nav.popBackStack() }) }
         }
     }
 }

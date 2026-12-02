@@ -2,6 +2,7 @@
     <string name="app_name">priv-starter</string>
     <string name="nav_home">Home</string>
     <string name="nav_profile">Profile</string>
+    <string name="nav_wallet">Wallet</string>
     <string name="detail_title">Detail</string>
     <string name="detail_not_found">Post not found.</string>
     <string name="back">Back</string>

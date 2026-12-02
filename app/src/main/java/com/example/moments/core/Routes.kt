@@ -1,4 +1,4 @@
-package com.example.priv_starter.core
+package com.example.moments.core
 
 sealed class Route(val path: String) {
     data object Home : Route("home")
