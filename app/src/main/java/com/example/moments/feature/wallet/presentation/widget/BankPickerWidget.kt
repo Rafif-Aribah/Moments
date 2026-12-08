@@ -2,6 +2,7 @@ package com.example.moments.feature.wallet.presentation.widget
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
@@ -22,15 +23,17 @@ import com.example.moments.feature.wallet.models.Bank
 @Composable
 fun BankPickerWidget(
     banks: List<Bank>,
-    modifier: Modifier = Modifier,
     onSelectBank: (Bank) -> Unit
 ) {
-    LazyColumn(modifier = Modifier.fillMaxWidth()) {
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxWidth().heightIn(max = 200.dp)
+    ) {
         itemsIndexed(items = banks,) { index, bank ->
             ListItem(
                 headlineContent = {
                     Text(
-                        text = bank.bankName ?: "???",
+                        text = bank.bankName,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Normal
                     )
@@ -44,7 +47,7 @@ fun BankPickerWidget(
                 },
                 trailingContent = {
                     Text(
-                        text = bank.bankCode ?: "???",
+                        text = bank.bankCode,
                         fontSize = 14.sp,
                         color = MaterialTheme.colorScheme.secondary
                     )

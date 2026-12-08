@@ -27,12 +27,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.moments.core.components.CustomButton
+import com.example.moments.core.components.CustomField
 import com.example.moments.feature.wallet.presentation.WalletState
 import com.example.moments.feature.wallet.presentation.WalletViewModel
 import kotlinx.coroutines.launch
@@ -51,6 +53,7 @@ fun ModalWalletWidget(
 
     var walletName by remember { mutableStateOf("") }
     var initialBalance by remember { mutableStateOf("") }
+    var code by remember { mutableStateOf("") }
 
     fun closeWithAnimation(afterClose: () -> Unit = {}) {
         scope.launch { sheetState.hide() }.invokeOnCompletion {
@@ -73,7 +76,8 @@ fun ModalWalletWidget(
                 .padding(horizontal = 20.dp)
                 .padding(bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
+        )
+        {
             Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -110,7 +114,7 @@ fun ModalWalletWidget(
             ) {
                 Text(
                     "Select Bank", fontSize = 12.sp, fontWeight = FontWeight.Medium,
-                     lineHeight = 16.sp, textAlign = TextAlign.Right)
+                     lineHeight = 16.sp, modifier = Modifier.align(Alignment.Start))
                 when(val s = state) {
                     is WalletState.Success -> BankPickerWidget(s.result.banks, onSelectBank = {})
                     is WalletState.Loading -> CircularProgressIndicator()
@@ -118,49 +122,54 @@ fun ModalWalletWidget(
                 }
             }
 
-            OutlinedTextField(
-                value = walletName,
-                onValueChange = { walletName = it },
-                label = { Text("Wallet name") },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth()
-            )
-
-            OutlinedTextField(
-                value = initialBalance,
-                onValueChange = { initialBalance = it },
-                label = { Text("Initial balance") },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth()
-            )
-
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                CustomButton(
-                    text = "Cancel",
-                    onClick = { closeWithAnimation() },
-                    color = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                CustomField(
+                    modifier = Modifier.weight(2f),
+                    label = "Account Nickname",
+                    value = walletName,
+                    hint = "e.g Everyday Checking",
+                    onValueChange = { walletName = it },
                 )
-                CustomButton(
-                    text = "Save",
-                    color = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant
-                    ),
-                    onClick = {
-                        val name = walletName.trim()
-                        val balance = initialBalance.trim()
-                        closeWithAnimation {
-                            onSaveWallet(name, balance)
-                        }
-                    }
+                CustomField(
+                    modifier = Modifier.weight(1f),
+                    label = "Last 4",
+                    value = code,
+                    hint = "e.g 4888",
+                    onValueChange = { code = it },
                 )
             }
+
+            CustomField(
+                modifier = Modifier.fillMaxWidth(),
+                label = "Initial balance",
+                value = initialBalance,
+                hint = "1000",
+                onValueChange = { initialBalance = it },
+                textStyle = TextStyle(
+                    fontSize = 24.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold
+                ),
+                prefix = {
+                    Text("Rp", fontSize = 24.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold,)
+                },
+            )
+
+            CustomButton(
+                text = "Save",
+                color = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                ),
+                onClick = {
+                    val name = walletName.trim()
+                    val balance = initialBalance.trim()
+                    closeWithAnimation {
+                        onSaveWallet(name, balance)
+                    }
+                }
+            )
         }
     }
 }
