@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "priv-starter"
+rootProject.name = "Moments"
 include(":app")

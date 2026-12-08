@@ -4,6 +4,7 @@
     <string name="nav_home">Beranda</string>
     <string name="nav_profile">Profil</string>
     <string name="nav_wallet">Dompet</string>
+    <string name="wallet_title">Dompet Saya</string>
     <string name="detail_title">Detail</string>
     <string name="detail_not_found">Postingan tidak ditemukan.</string>
     <string name="back">Kembali</string>
