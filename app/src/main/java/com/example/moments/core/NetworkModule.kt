@@ -25,7 +25,7 @@ val networkModule = module {
     }
     single {
         Retrofit.Builder()
-            .baseUrl("https://jsonplaceholder.typicode.com/")
+            .baseUrl("https://refnusa.dev/v1/")
             .client(get())
             .addConverterFactory(GsonConverterFactory.create())
             .build()

@@ -1,9 +1,6 @@
 package com.example.moments.feature.wallet.presentation
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.gestures.rememberScrollableState
-import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -28,24 +24,23 @@ import androidx.compose.material.icons.outlined.Payments
 import androidx.compose.material.icons.outlined.RemoveRedEye
 import androidx.compose.material.icons.outlined.Savings
 import androidx.compose.material.icons.outlined.SyncAlt
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ChipColors
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonColors
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -53,11 +48,14 @@ import androidx.compose.ui.unit.sp
 import com.example.moments.core.components.CustomButton
 import com.example.moments.core.components.CustomCard
 import com.example.moments.core.components.CustomSection
+import com.example.moments.feature.wallet.presentation.widget.ModalWalletWidget
 import com.example.priv_starter.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WalletScreen() {
+    var showAddBank by remember { mutableStateOf(false) }
+    
     Scaffold(
         topBar = {
             TopAppBar(
@@ -80,7 +78,7 @@ fun WalletScreen() {
                 },
                 actions = {
                     IconButton(
-                        onClick = {},
+                        onClick = {showAddBank = true},
                         colors = IconButtonDefaults.iconButtonColors(
                             containerColor = MaterialTheme.colorScheme.primary,
                             contentColor = MaterialTheme.colorScheme.onPrimary
@@ -163,6 +161,15 @@ fun WalletScreen() {
                 )
             }
         }
+    }
+
+    if (showAddBank) {
+        ModalWalletWidget(
+            onDismiss = { showAddBank = false },
+            onSaveWallet = { name, balance ->
+                // Kirim event/aksi ke ViewModel di sini
+            }
+        )
     }
 }
 
