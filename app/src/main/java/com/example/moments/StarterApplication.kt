@@ -1,6 +1,7 @@
 package com.example.moments
 
 import android.app.Application
+import com.example.moments.core.data.databaseModule
 import com.example.moments.core.networkModule
 import com.example.moments.feature.home.homeModule
 import com.example.moments.feature.wallet.walletModule
@@ -12,7 +13,7 @@ class StarterApplication : Application() {
         super.onCreate()
         startKoin {
             androidContext(this@StarterApplication)
-            modules(networkModule, homeModule, walletModule)
+            modules(networkModule, databaseModule, homeModule, walletModule)
         }
     }
 }

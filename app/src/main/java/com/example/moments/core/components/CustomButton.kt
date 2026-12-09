@@ -26,6 +26,7 @@ fun CustomButton(
     text: String,
     icon: ImageVector? = null,
     color: ButtonColors,
+    enabled: Boolean = true,
     onClick: () -> Unit
 ) {
     Button(
@@ -33,7 +34,7 @@ fun CustomButton(
         shape = RoundedCornerShape(18.dp),
         contentPadding = PaddingValues(vertical = 17.dp),
         modifier = Modifier.fillMaxWidth(),
-        colors = color
+        colors = color, enabled = enabled
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),

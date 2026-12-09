@@ -46,16 +46,22 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.moments.core.components.CustomButton
 import com.example.moments.core.components.CustomCard
 import com.example.moments.core.components.CustomSection
+import com.example.moments.core.extension.toRupiah
 import com.example.moments.feature.wallet.presentation.widget.ModalWalletWidget
 import com.example.priv_starter.R
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun WalletScreen() {
+fun WalletScreen(vm: WalletViewModel = koinViewModel()) {
     var showAddBank by remember { mutableStateOf(false) }
+
+    val wallets by vm.wallets.collectAsStateWithLifecycle()
+    val total by vm.total.collectAsStateWithLifecycle()
 
     Scaffold(
         topBar = {
@@ -101,41 +107,28 @@ fun WalletScreen() {
                 .padding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(24.dp)
         ) {
-            TotalBalanceCard()
+            TotalBalanceCard(total,wallets.size)
             CustomSection(
                 leadingText = "Active Wallets",
                 trailingText = "Sorted by Amount",
             ) {
-                CustomCard(
-                    Icons.Outlined.AccountBalance,
-                    MaterialTheme.colorScheme.primary,
-                    label = "Main Account",
-                    meta = "Your primary bank account",
-                    trailingIcon = Icons.Outlined.MoreVert,
-                )
-                CustomCard(
-                    Icons.Outlined.Payments,
-                    MaterialTheme.colorScheme.secondary,
-                    label = "Cash Wallet",
-                    meta = "Your physical money",
-                    trailingIcon = Icons.Outlined.MoreVert,
-                )
-                CustomCard(
-                    Icons.Outlined.Savings,
-                    MaterialTheme.colorScheme.primary,
-                    label = "Saving Wallet",
-                    meta = "Your savings money",
-                    trailingIcon = Icons.Outlined.MoreVert,
-                )
-                CustomButton(
-                    text = "Add New Wallet",
-                    icon = Icons.Outlined.AddCircleOutline,
-                    color = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant
-                    ),
-                    onClick = {}
-                )
+                wallets.forEach { w ->
+                    CustomCard(
+                        Icons.Outlined.AccountBalance,
+                        MaterialTheme.colorScheme.primary,
+                        meta = "${w.bankName} •••• ${w.last4}",
+                        label = w.accountName,
+                        trailingIcon = Icons.Outlined.MoreVert,
+                        expand = {
+                            Text(
+                                w.balance.toRupiah(), fontSize = 18.sp,
+                                fontWeight = FontWeight.SemiBold, lineHeight = 24.sp,
+                                letterSpacing = (-0.45).sp,
+                                color = MaterialTheme.colorScheme.onBackground
+                            )
+                        }
+                    )
+                }
             }
 
             CustomSection(
@@ -165,17 +158,12 @@ fun WalletScreen() {
     }
 
     if (showAddBank) {
-        ModalWalletWidget(
-            onDismiss = { showAddBank = false },
-            onSaveWallet = { name, balance, bank ->
-                showAddBank = false
-            }
-        )
+        ModalWalletWidget(onDismiss = { showAddBank = false },)
     }
 }
 
 @Composable
-fun TotalBalanceCard() {
+fun TotalBalanceCard(total: Long, count: Int) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -205,7 +193,7 @@ fun TotalBalanceCard() {
         }
 
         Text(
-            "Rp0", fontSize = 32.sp, fontWeight = FontWeight.Bold,
+            total.toRupiah(), fontSize = 32.sp, fontWeight = FontWeight.Bold,
             lineHeight = 32.sp, letterSpacing = 0.8.sp,
             color = MaterialTheme.colorScheme.onPrimary
         )
@@ -227,7 +215,7 @@ fun TotalBalanceCard() {
                     contentDescription = null,
                 )
                 Text(
-                    "0 Active Account", fontSize = 12.sp,
+                    "${count} Active Account", fontSize = 12.sp,
                     fontWeight = FontWeight.Normal,
                     letterSpacing = 0.12.sp, lineHeight = 16.sp,
                     color = MaterialTheme.colorScheme.onPrimary

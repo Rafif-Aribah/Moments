@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.ButtonDefaults
@@ -34,6 +35,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -50,18 +52,20 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun ModalWalletWidget(
     onDismiss: () -> Unit,
-    vm: WalletViewModel = koinViewModel(),
-    onSaveWallet: (name: String, initialBalance: String, bank: Bank) -> Unit
+    vm: WalletViewModel = koinViewModel()
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val state by vm.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
 
-    var walletName by remember { mutableStateOf("") }
+    var accountName by remember { mutableStateOf("") }
     var initialBalance by remember { mutableStateOf("") }
     var code by remember { mutableStateOf("") }
     var query by remember { mutableStateOf("") }
     var selectedBank by remember { mutableStateOf<Bank?>(null) }
+
+    val balanceValue = initialBalance.toLongOrNull()
+    val canSave = selectedBank != null && accountName.isNotBlank() && code.length == 4 && balanceValue != null
 
     fun closeWithAnimation(afterClose: () -> Unit = {}) {
         scope.launch { sheetState.hide() }.invokeOnCompletion {
@@ -157,16 +161,18 @@ fun ModalWalletWidget(
                 CustomField(
                     modifier = Modifier.weight(2f),
                     label = "Account Nickname",
-                    value = walletName,
+                    value = accountName,
                     hint = "e.g Everyday Checking",
-                    onValueChange = { walletName = it },
-                )
+                    onValueChange = { accountName = it },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                    )
                 CustomField(
                     modifier = Modifier.weight(1f),
                     label = "Last 4",
                     value = code,
                     hint = "e.g 4888",
-                    onValueChange = { code = it },
+                    onValueChange = { code = it.filter(Char::isDigit).take(4) },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                 )
             }
 
@@ -175,7 +181,8 @@ fun ModalWalletWidget(
                 label = "Initial balance",
                 value = initialBalance,
                 hint = "1000",
-                onValueChange = { initialBalance = it },
+                onValueChange = { initialBalance = it.filter(Char::isDigit) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 textStyle = TextStyle(
                     fontSize = 24.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold
                 ),
@@ -186,18 +193,15 @@ fun ModalWalletWidget(
 
             CustomButton(
                 text = "Save",
+                enabled = canSave,
                 color = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary
                 ),
                 onClick = {
-                    selectedBank?.let { bank ->
-                        closeWithAnimation { onSaveWallet(
-                            walletName.trim(),
-                            initialBalance.trim(),
-                            bank
-                        ) }
-                    }
+                    val bank = selectedBank ?: return@CustomButton
+                    val amount = balanceValue ?: return@CustomButton
+                    closeWithAnimation { vm.addWallet(accountName.trim(), amount, code, bank) }
                 }
             )
         }

@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -28,7 +29,8 @@ fun CustomField(
     onValueChange: (String) -> Unit,
     singleLine: Boolean = true,
     prefix: @Composable (() -> Unit)? = null,
-    textStyle: TextStyle = LocalTextStyle.current
+    textStyle: TextStyle = LocalTextStyle.current,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
 ) {
     Column(
         modifier = modifier,
@@ -48,6 +50,7 @@ fun CustomField(
             shape = RoundedCornerShape(12.dp),
             prefix = prefix,
             textStyle = textStyle,
+            keyboardOptions = keyboardOptions,
             placeholder = { Text(hint, style = textStyle) },
             colors = OutlinedTextFieldDefaults.colors(
                 unfocusedBorderColor = MaterialTheme.colorScheme.surfaceContainerHighest,
