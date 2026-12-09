@@ -1,5 +1,7 @@
 package com.example.moments.feature.wallet.presentation.widget
 
+import android.accessibilityservice.AccessibilityService
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,6 +29,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -35,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.moments.core.components.CustomButton
 import com.example.moments.core.components.CustomField
+import com.example.moments.feature.wallet.models.Bank
 import com.example.moments.feature.wallet.presentation.WalletState
 import com.example.moments.feature.wallet.presentation.WalletViewModel
 import kotlinx.coroutines.launch
@@ -45,7 +51,7 @@ import org.koin.androidx.compose.koinViewModel
 fun ModalWalletWidget(
     onDismiss: () -> Unit,
     vm: WalletViewModel = koinViewModel(),
-    onSaveWallet: (name: String, initialBalance: String) -> Unit
+    onSaveWallet: (name: String, initialBalance: String, bank: Bank) -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val state by vm.state.collectAsStateWithLifecycle()
@@ -54,6 +60,8 @@ fun ModalWalletWidget(
     var walletName by remember { mutableStateOf("") }
     var initialBalance by remember { mutableStateOf("") }
     var code by remember { mutableStateOf("") }
+    var query by remember { mutableStateOf("") }
+    var selectedBank by remember { mutableStateOf<Bank?>(null) }
 
     fun closeWithAnimation(afterClose: () -> Unit = {}) {
         scope.launch { sheetState.hide() }.invokeOnCompletion {
@@ -68,11 +76,20 @@ fun ModalWalletWidget(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
     ) {
+        val focusManager = LocalFocusManager.current
+        val keyboard = LocalSoftwareKeyboardController.current
+
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .pointerInput(Unit) {
+                    detectTapGestures {
+                        focusManager.clearFocus()
+                        keyboard?.hide()
+                    }
+                }
                 .padding(horizontal = 20.dp)
                 .padding(bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -116,7 +133,18 @@ fun ModalWalletWidget(
                     "Select Bank", fontSize = 12.sp, fontWeight = FontWeight.Medium,
                      lineHeight = 16.sp, modifier = Modifier.align(Alignment.Start))
                 when(val s = state) {
-                    is WalletState.Success -> BankPickerWidget(s.result.banks, onSelectBank = {})
+                    is WalletState.Success -> {
+                        CustomField(
+                            value = query,
+                            onValueChange = { query = it },
+                            modifier = Modifier.fillMaxWidth(),
+                            hint = "Search Bank",
+                        )
+                        BankPickerWidget(s.result.banks, query, selectedBank) {
+                            selectedBank = it
+                            focusManager.clearFocus(); keyboard?.hide()
+                        }
+                    }
                     is WalletState.Loading -> CircularProgressIndicator()
                     is WalletState.Error -> Text(s.message.toString())
                 }
@@ -163,10 +191,12 @@ fun ModalWalletWidget(
                     contentColor = MaterialTheme.colorScheme.onPrimary
                 ),
                 onClick = {
-                    val name = walletName.trim()
-                    val balance = initialBalance.trim()
-                    closeWithAnimation {
-                        onSaveWallet(name, balance)
+                    selectedBank?.let { bank ->
+                        closeWithAnimation { onSaveWallet(
+                            walletName.trim(),
+                            initialBalance.trim(),
+                            bank
+                        ) }
                     }
                 }
             )

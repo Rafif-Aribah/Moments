@@ -41,6 +41,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -55,7 +56,7 @@ import com.example.priv_starter.R
 @Composable
 fun WalletScreen() {
     var showAddBank by remember { mutableStateOf(false) }
-    
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -166,8 +167,8 @@ fun WalletScreen() {
     if (showAddBank) {
         ModalWalletWidget(
             onDismiss = { showAddBank = false },
-            onSaveWallet = { name, balance ->
-                // Kirim event/aksi ke ViewModel di sini
+            onSaveWallet = { name, balance, bank ->
+                showAddBank = false
             }
         )
     }

@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.sp
 fun CustomField(
     modifier: Modifier,
     hint: String,
-    label: String,
+    label: String? = null,
     value: String,
     onValueChange: (String) -> Unit,
     singleLine: Boolean = true,
@@ -34,10 +34,12 @@ fun CustomField(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        Text(
-            text = label, fontSize = 12.sp, lineHeight = 16.sp,
-            fontWeight = FontWeight.Medium, letterSpacing = 0.12.sp
-        )
+        if (label != null) {
+            Text(
+                text = label, fontSize = 12.sp, lineHeight = 16.sp,
+                fontWeight = FontWeight.Medium, letterSpacing = 0.12.sp
+            )
+        }
         OutlinedTextField(
             value = value,
             onValueChange = onValueChange,
