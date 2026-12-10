@@ -43,8 +43,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.moments.core.components.CustomButton
 import com.example.moments.core.components.CustomField
 import com.example.moments.feature.wallet.models.Bank
-import com.example.moments.feature.wallet.presentation.WalletState
-import com.example.moments.feature.wallet.presentation.WalletViewModel
+import com.example.moments.feature.wallet.presentation.wallet.WalletState
+import com.example.moments.feature.wallet.presentation.wallet.WalletViewModel
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 

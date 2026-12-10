@@ -25,7 +25,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.moments.core.Route
 import com.example.priv_starter.feature.home.HomeScreen
 import com.example.priv_starter.feature.settings.ProfileScreen
-import com.example.moments.feature.wallet.presentation.WalletScreen
+import com.example.moments.feature.wallet.presentation.wallet.WalletScreen
 import com.example.priv_starter.R
 
 private data class Tab(val route: Route, @StringRes val label: Int, val icon: ImageVector)

@@ -7,12 +7,13 @@ import com.example.moments.feature.wallet.models.WalletModel
 import kotlinx.coroutines.flow.Flow
 
 @Dao
-interface WalletDao {
+abstract class WalletDao {
     @Query("select * from wallets order by balance desc")
-    fun observeAll(): Flow<List<WalletModel>>
+    abstract fun observeAll(): Flow<List<WalletModel>>
 
     @Query("select coalesce(sum(balance), 0) from wallets")
-    fun observeTotal(): Flow<Long>
+    abstract fun observeTotal(): Flow<Long>
 
-    @Insert suspend fun insert(wallet: WalletModel): Long
+    @Insert
+    abstract suspend fun insert(wallet: WalletModel): Long
 }

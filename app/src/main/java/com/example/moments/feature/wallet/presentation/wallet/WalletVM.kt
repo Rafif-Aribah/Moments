@@ -1,4 +1,4 @@
-package com.example.moments.feature.wallet.presentation
+package com.example.moments.feature.wallet.presentation.wallet
 
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
