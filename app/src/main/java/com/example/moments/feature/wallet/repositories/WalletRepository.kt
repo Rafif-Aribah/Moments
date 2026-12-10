@@ -11,5 +11,6 @@ class WalletRepository(
     suspend fun getBank() = api.getBank()
     val wallets = dao.observeAll()
     val total = dao.observeTotal()
+    suspend fun getWallet(id: Long) = dao.getById(id)
     suspend fun addWallet(wallet: WalletModel) = dao.insert(wallet)
 }

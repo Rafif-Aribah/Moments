@@ -11,4 +11,18 @@
     <string name="error_generic">Something went wrong.</string>
     <string name="error_network">No connection. Check your internet.</string>
     <string name="settings_about">Starter app v1.0</string>
+    <string name="wallet_subtitle">Manage your money in one place.</string>
+    <string name="wallet_add">Add wallet</string>
+    <string name="wallet_total_balance">Total balance</string>
+    <string name="wallet_active_wallets">Active Wallets</string>
+    <string name="wallet_sorted_by_amount">Sorted by Amount</string>
+    <string name="wallet_recent_transfers">Recent Transfers</string>
+    <string name="wallet_see_all">See all</string>
+    <string name="wallet_transfer_to_saving">Transfer to Saving</string>
+    <string name="wallet_transfer_to_cash">Transfer to Cash</string>
+    <string name="wallet_from_main_account">From Main Account</string>
+    <plurals name="wallet_active_accounts">
+        <item quantity="one">%d Active Account</item>
+        <item quantity="other">%d Active Accounts</item>
+    </plurals>
 </resources>

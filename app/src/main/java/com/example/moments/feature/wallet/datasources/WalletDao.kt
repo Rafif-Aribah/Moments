@@ -14,6 +14,9 @@ abstract class WalletDao {
     @Query("select coalesce(sum(balance), 0) from wallets")
     abstract fun observeTotal(): Flow<Long>
 
+    @Query("select * from wallets where id = :id")
+    abstract suspend fun getById(id: Long): WalletModel
+
     @Insert
     abstract suspend fun insert(wallet: WalletModel): Long
 }
