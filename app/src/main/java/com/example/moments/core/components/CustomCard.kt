@@ -1,6 +1,8 @@
 package com.example.moments.core.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,12 +15,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountBalance
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -30,27 +34,36 @@ import kotlin.math.exp
 @Composable
 fun CustomCard(
     leadingIcon: ImageVector,
-    leadingColor: Color,
+    iconColor: Color = MaterialTheme.colorScheme.onPrimary,
+    leadingColor: Color = MaterialTheme.colorScheme.primary,
     label: String,
     meta: String,
+    border: Boolean = false,
+    borderColor: Color = MaterialTheme.colorScheme.outlineVariant,
     trailingIcon: ImageVector? = null,
+    onClick: () -> Unit = {},
+    enable: Boolean = false,
     trailing: (@Composable () -> Unit)? = null,
-    expand: @Composable () -> Unit = {}
+    expand: (@Composable () -> Unit)? = null
 ) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(
-                MaterialTheme.colorScheme.surfaceContainerLowest,
+            .clip(RoundedCornerShape(18.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+            .border(
+                if (border) 1.dp else 0.dp,
+                if (border) borderColor else Color.Transparent,
                 RoundedCornerShape(18.dp)
             )
+            .clickable(onClick = onClick, enabled = enable)
             .padding(18.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Row(
                 modifier = Modifier.weight(1f),
@@ -69,7 +82,7 @@ fun CustomCard(
                     Icon(
                         leadingIcon, contentDescription = null,
                         modifier = Modifier.size(22.dp),
-                        tint = MaterialTheme.colorScheme.onPrimary
+                        tint = iconColor
                     )
 
                 }
@@ -103,6 +116,9 @@ fun CustomCard(
                 }
             }
         }
-        expand()
+        if (expand != null) {
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            expand()
+        }
     }
 }

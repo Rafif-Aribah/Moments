@@ -1,11 +1,12 @@
 package com.example.moments.feature.wallet.presentation.widget
 
-import android.accessibilityservice.AccessibilityService
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -19,7 +20,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -33,17 +33,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.moments.core.components.CustomButton
 import com.example.moments.core.components.CustomField
+import com.example.moments.core.state.CustomState
 import com.example.moments.feature.wallet.models.Bank
-import com.example.moments.feature.wallet.presentation.wallet.WalletState
 import com.example.moments.feature.wallet.presentation.wallet.WalletViewModel
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
@@ -137,7 +137,7 @@ fun ModalWalletWidget(
                     "Select Bank", fontSize = 12.sp, fontWeight = FontWeight.Medium,
                      lineHeight = 16.sp, modifier = Modifier.align(Alignment.Start))
                 when(val s = state) {
-                    is WalletState.Success -> {
+                    is CustomState.Success -> {
                         CustomField(
                             value = query,
                             onValueChange = { query = it },
@@ -149,8 +149,9 @@ fun ModalWalletWidget(
                             focusManager.clearFocus(); keyboard?.hide()
                         }
                     }
-                    is WalletState.Loading -> CircularProgressIndicator()
-                    is WalletState.Error -> Text(s.message.toString())
+                    is CustomState.Loading -> CircularProgressIndicator()
+                    is CustomState.Error -> Text(stringResource(s.message))
+                    else -> {}
                 }
             }
 
@@ -190,7 +191,7 @@ fun ModalWalletWidget(
                     Text("Rp", fontSize = 24.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold,)
                 },
             )
-
+            Box(modifier = Modifier.height(12.dp))
             CustomButton(
                 text = "Save",
                 enabled = canSave,

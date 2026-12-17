@@ -10,6 +10,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -25,8 +26,9 @@ import androidx.compose.ui.unit.sp
 fun CustomButton(
     text: String,
     icon: ImageVector? = null,
-    color: ButtonColors,
+    color: ButtonColors = ButtonDefaults.buttonColors(),
     enabled: Boolean = true,
+    loading: Boolean = false,
     onClick: () -> Unit
 ) {
     Button(
@@ -34,19 +36,26 @@ fun CustomButton(
         shape = RoundedCornerShape(18.dp),
         contentPadding = PaddingValues(vertical = 17.dp),
         modifier = Modifier.fillMaxWidth(),
-        colors = color, enabled = enabled
+        colors = color, enabled = enabled && !loading
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (icon != null) {
-                Icon(icon, null, modifier = Modifier.size(17.dp))
+            if (loading) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(20.dp),
+                    strokeWidth = 2.dp,
+                )
+            } else {
+                if (icon != null) {
+                    Icon(icon, null, modifier = Modifier.size(17.dp))
+                }
+                Text(
+                    text, fontSize = 14.sp, fontWeight = FontWeight.Medium, lineHeight = 20.sp,
+                )
             }
-            Text(
-                text, fontSize = 14.sp, fontWeight = FontWeight.Medium, lineHeight = 20.sp,
-            )
         }
     }
 }

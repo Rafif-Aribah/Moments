@@ -52,7 +52,10 @@ import androidx.compose.ui.res.pluralStringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun WalletScreen(vm: WalletViewModel = koinViewModel()) {
+fun WalletScreen(
+    onDetail: (Long) -> Unit,
+    vm: WalletViewModel = koinViewModel()
+) {
     var showAddBank by remember { mutableStateOf(false) }
 
     val wallets by vm.wallets.collectAsStateWithLifecycle()
@@ -106,10 +109,11 @@ fun WalletScreen(vm: WalletViewModel = koinViewModel()) {
                 wallets.forEach { w ->
                     CustomCard(
                         Icons.Outlined.AccountBalance,
-                        MaterialTheme.colorScheme.primary,
                         meta = "${w.bankName} •••• ${w.last4}",
                         label = w.accountName,
                         trailingIcon = Icons.Outlined.MoreVert,
+                        onClick = { onDetail(w.id) },
+                        enable = true,
                         expand = {
                             Text(
                                 w.balance.toRupiah(),
@@ -127,14 +131,12 @@ fun WalletScreen(vm: WalletViewModel = koinViewModel()) {
             ) {
                 CustomCard(
                     Icons.Outlined.SyncAlt,
-                    MaterialTheme.colorScheme.primary,
                     label = stringResource(R.string.wallet_transfer_to_saving),
                     meta = stringResource(R.string.wallet_from_main_account),
                     trailing = { Text("-Rp0", style = MaterialTheme.typography.labelLarge) },
                 )
                 CustomCard(
                     Icons.Outlined.SyncAlt,
-                    MaterialTheme.colorScheme.primary,
                     label = stringResource(R.string.wallet_transfer_to_cash),
                     meta = stringResource(R.string.wallet_from_main_account),
                     trailing = { Text("+Rp0", style = MaterialTheme.typography.labelLarge) },

@@ -18,15 +18,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.example.moments.core.Route
+import com.example.moments.feature.transaction.presentation.transfer.TransferScreen
+import com.example.moments.feature.wallet.presentation.detail_wallet.DetailWalletScreen
 import com.example.priv_starter.feature.home.HomeScreen
 import com.example.priv_starter.feature.settings.ProfileScreen
 import com.example.moments.feature.wallet.presentation.wallet.WalletScreen
 import com.example.priv_starter.R
+import java.util.Map.entry
 
 private data class Tab(val route: Route, @StringRes val label: Int, val icon: ImageVector)
 
@@ -72,8 +77,20 @@ fun AppRoot() {
             composable(Route.Home.path) {
                 HomeScreen(onOpen = { nav.navigate(Route.Detail.create(it)) })
             }
-            composable(Route.Wallet.path) { WalletScreen() }
+            composable(Route.Wallet.path) { WalletScreen(
+                onDetail = { nav.navigate(Route.DetailWallet.create(it)) }
+            ) }
             composable(Route.Profile.path) { ProfileScreen() }
+            composable(
+                route = Route.DetailWallet.path,
+                arguments = listOf(navArgument(Route.DetailWallet.ARG_ID) { type = NavType.LongType })
+            ) { entry ->
+                val id = entry.arguments?.getLong(Route.DetailWallet.ARG_ID) ?: -1L
+                DetailWalletScreen(
+                    walletId = id,
+                    content = { data -> TransferScreen(data, onSuccess = { nav.popBackStack() }) }
+                )
+            }
         }
     }
 }

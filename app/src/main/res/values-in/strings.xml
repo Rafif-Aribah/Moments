@@ -11,6 +11,7 @@
     <string name="retry">Coba lagi</string>
     <string name="error_generic">Terjadi kesalahan.</string>
     <string name="error_network">Tidak ada koneksi. Periksa internet Anda.</string>
+    <string name="error_insufficient_balance">Saldo tidak mencukupi.</string>
     <string name="settings_about">Aplikasi Starter v1.0</string>
     <string name="wallet_subtitle">Kelola uangmu di satu tempat.</string>
     <string name="wallet_add">Tambah dompet</string>

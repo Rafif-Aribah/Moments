@@ -2,6 +2,7 @@ package com.example.moments.core.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -25,6 +26,8 @@ fun CustomField(
     modifier: Modifier,
     hint: String,
     label: String? = null,
+    enable: Boolean = true,
+    optional: Boolean = false,
     value: String,
     onValueChange: (String) -> Unit,
     singleLine: Boolean = true,
@@ -33,16 +36,23 @@ fun CustomField(
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
 ) {
     Column(
-        modifier = modifier,
+        modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         if (label != null) {
-            Text(
-                text = label, fontSize = 12.sp, lineHeight = 16.sp,
-                fontWeight = FontWeight.Medium, letterSpacing = 0.12.sp
-            )
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = label, style = MaterialTheme.typography.labelMedium
+                )
+                Text(
+                    text = if (optional) "(optional)" else "",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.secondary
+                )
+            }
         }
         OutlinedTextField(
+            enabled = enable,
             value = value,
             onValueChange = onValueChange,
             modifier = Modifier.fillMaxWidth(),
@@ -55,10 +65,12 @@ fun CustomField(
             colors = OutlinedTextFieldDefaults.colors(
                 unfocusedBorderColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                 focusedBorderColor = MaterialTheme.colorScheme.primary,
-                unfocusedContainerColor = MaterialTheme.colorScheme.onPrimary,
-                focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                unfocusedContainerColor = Color.Transparent,
+                focusedContainerColor = Color.Transparent,
                 unfocusedPlaceholderColor = MaterialTheme.colorScheme.tertiary,
-                focusedPlaceholderColor = Color.Transparent
+                focusedPlaceholderColor = Color.Transparent,
+                disabledContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                disabledTextColor = MaterialTheme.colorScheme.onSurface,
             ),
         )
     }

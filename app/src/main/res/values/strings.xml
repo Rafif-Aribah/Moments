@@ -10,6 +10,7 @@
     <string name="retry">Retry</string>
     <string name="error_generic">Something went wrong.</string>
     <string name="error_network">No connection. Check your internet.</string>
+    <string name="error_insufficient_balance">Insufficient balance.</string>
     <string name="settings_about">Starter app v1.0</string>
     <string name="wallet_subtitle">Manage your money in one place.</string>
     <string name="wallet_add">Add wallet</string>
